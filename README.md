@@ -63,7 +63,11 @@ Saved:  17252.2 MB
 
 ## Notes
 
-- **`fstrim` can take a long time** (5–20+ minutes on large disks). This is normal — there is no progress indicator. Let it run.
+- **`fstrim` can take a long time** — anywhere from a few minutes to well over an hour on large disks. This is normal — there is no progress indicator. Let it run. To check if it's still running, open a second PowerShell window and run:
+  ```powershell
+  wsl -d <YourDistroName> -- sh -c "ps aux | grep fstrim"
+  ```
+  If `fstrim` appears in the output (excluding the `grep` line itself), it's still working.
 - The script will not proceed without an explicit `Y` confirmation.
 - Do not close the terminal during compaction. An interrupted compact can leave the `.vhdx` in an inconsistent state.
 - All WSL sessions are terminated by `wsl --shutdown` as part of the process. Save any work inside WSL before running.

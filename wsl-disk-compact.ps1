@@ -87,9 +87,9 @@ Write-Host ""
 
 # 4. fstrim — mark freed blocks inside the distro
 Write-Host "Running fstrim inside $distroName..." -ForegroundColor White
-Write-Host "> wsl -d $distroName -- sudo fstrim -v /" -ForegroundColor Cyan
+Write-Host "> wsl -d $distroName -u root -- fstrim -v /" -ForegroundColor Cyan
 try {
-    $fstrimOutput = wsl -d $distroName -- sudo fstrim -v / 2>&1
+    $fstrimOutput = wsl -d $distroName -u root -- fstrim -v / 2>&1
     Write-Host "fstrim: $fstrimOutput"
 } catch {
     Write-Warning "fstrim failed (non-fatal): $_"
