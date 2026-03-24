@@ -23,6 +23,23 @@ WSL2 grows its `.vhdx` automatically as you use disk space inside Linux, but it 
 
 ## Usage
 
+### Run without cloning
+
+Open PowerShell **as Administrator**, then run one of:
+
+```powershell
+# Latest release
+Set-ExecutionPolicy Bypass -Scope Process; irm https://github.com/ocruze/wsl-disk-compact/releases/latest/download/wsl-disk-compact.ps1 | iex
+
+# Specific version (e.g. v1.0.0)
+Set-ExecutionPolicy Bypass -Scope Process; irm https://raw.githubusercontent.com/ocruze/wsl-disk-compact/v1.0.0/wsl-disk-compact.ps1 | iex
+
+# A branch (e.g. main)
+Set-ExecutionPolicy Bypass -Scope Process; irm https://raw.githubusercontent.com/ocruze/wsl-disk-compact/main/wsl-disk-compact.ps1 | iex
+```
+
+### Run from a local clone
+
 Open PowerShell **as Administrator**, then:
 
 ```powershell
@@ -71,6 +88,17 @@ Saved:  17252.2 MB
 - The script will not proceed without an explicit `Y` confirmation.
 - Do not close the terminal during compaction. An interrupted compact can leave the `.vhdx` in an inconsistent state.
 - All WSL sessions are terminated by `wsl --shutdown` as part of the process. Save any work inside WSL before running.
+
+## Releasing
+
+To publish a new version, tag the commit and push the tag. GitHub Actions will create a draft release with `wsl-disk-compact.ps1` attached, then publish it automatically.
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+Use [semver](https://semver.org/) for tag names (`v<major>.<minor>.<patch>`).
 
 ## Disclaimer
 
